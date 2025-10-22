@@ -29,6 +29,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.github.eduardojads.listas.repository.getAllProducts
 import com.github.eduardojads.listas.repository.getAllPublishers
+import com.github.eduardojads.listas.repository.getBy
+import com.github.eduardojads.listas.repository.getNameBy
+import com.github.eduardojads.listas.ui.components.CardList
 import com.github.eduardojads.listas.ui.components.PublisherCard
 import com.github.eduardojads.listas.ui.components.SearchBar
 import com.github.eduardojads.listas.ui.theme.ListasTheme
@@ -71,11 +74,12 @@ fun GameScreen(modifier: Modifier = Modifier) {
                 searchTextState = it
             },
             onSearch = {
-                //Realizar a busca
+                productsListState = getNameBy(it)
 
             },
             onClear = {
                 searchTextState = ""
+                productsListState = getAllProducts()
             }
         )
 
@@ -87,16 +91,17 @@ fun GameScreen(modifier: Modifier = Modifier) {
         ){
             items(publisherState) { publisher ->
                 PublisherCard(publisher) {
-
+                    productsListState = getBy(publisher)
                 }
             }
         }
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        LazyColumn (modifier = Modifier.fillMaxWidth().padding(8.dp)){
+        LazyColumn (modifier = Modifier.fillMaxWidth().padding(8.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp)){
             items(productsListState) { product ->
-                Text(product.name)
+                CardList(product)
             }
         }
     }
